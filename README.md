@@ -182,6 +182,13 @@ These come from this dataset and should be validated with real operational data.
 - Analysis is descriptive. It shows what happened, not why.
 
 ---
+## Certification
+**Data Analyst Capstone Program: AXON Healthcare Analytics Capstone Project**, Certificate of Completion, issued 12 December 2026 (Mentor: Mahendra Singh). 
+Certificate ID: DA-AXON-A033CE2. [Verify](https://emr-site-nine.vercel.app/#verify=DA-AXON-A033CE2)
+![Certification](AXON_Certificate_Ayush_Kumar.jpg) |
+![Certification](AXON_Certificate_Ayush_Kumar.pdf) |
+---
+
 
 ## 10. Repository Structure and How to Reproduce
 ```
