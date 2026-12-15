@@ -3,7 +3,7 @@
 *End-to-end analysis of a hospital EMR dataset: patients, visits, treatments, billing and insurance claims.**
 SQL (MySQL) · Excel · Tableau · Power BI
 
-![Tableau Dashboard](images/tableau-dashboard.png)
+![Tableau Dashboard](Tableau.png)
 
 ---
 
@@ -40,15 +40,15 @@ SQL (MySQL) · Excel · Tableau · Power BI
 
 | KPI | Result |
 |---|---|
-| Total patients | 10,000 |
-| Total visits | 10,000 (March 2023 to March 2025) |
+| Total patients                           | 10,000 |
+| Total visits                             | 10,000 (March 2023 to March 2025) |
 | Visits completed / cancelled / scheduled | 84% / 10% / 6% |
-| Average visit duration | 56.6 minutes |
-| Total amount billed | $25.41M |
-| Outstanding balance | $7.06M (27.8% of billed) |
-| Claims fully approved / denied | 60.8% / 9.2% |
-| Average claim processing time | 11.6 days |
-| Treatment success rate | 33.01% |
+| Average visit duration                   | 56.6 minutes |
+| Total amount billed                      | $25.41M |
+| Outstanding balance                      | $7.06M (27.8% of billed) |
+| Claims fully approved / denied           | 60.8% / 9.2% |
+| Average claim processing time            | 11.6 days    |
+| Treatment success rate                   | 33.01%       |
 
 **Headline findings**
 - **Unpaid bills are the largest financial risk.** $7.06M of $25.41M billed is outstanding, and 91% of it ($6.41M) sits in bills that are still fully pending.
@@ -81,7 +81,7 @@ SQL (MySQL) · Excel · Tableau · Power BI
 
 ## 4. Data Preparation
 
-Done in MySQL (`sql/healthcare_sql.sql`):
+Done in MySQL (`healthcare_sql.sql`):
 
 - **Fixed corrupted column headers.** CSV import left a hidden BOM prefix on the first column of each table (for example `ï»¿Claim_ID`), so these were renamed in every table.
 - **Cleaned lab results.** Blank numeric results were handled, the column was converted to `DECIMAL(10,2)`, and placeholder zeros were set to `NULL` so they don't distort averages.
@@ -94,14 +94,14 @@ Done in MySQL (`sql/healthcare_sql.sql`):
 
 | KPI | Definition |
 |---|---|
-| Total patients | Distinct patient IDs |
-| Chronic patient rate | Patients with status "Chronic" / all patients |
-| Visit completion rate | Visits with status "Completed" / all visits |
-| Treatment success rate | Treatments with outcome "Successful" / all treatments |
-| Total billed | Sum of amount billed |
-| Outstanding balance | Sum of the outstanding field in Billing |
-| Claim approval rate | Claims with status "Approved" / all claims |
-| Claim denial rate | Claims with status "Denied" / all claims |
+| Total patients          | Distinct patient IDs |
+| Chronic patient rate    | Patients with status "Chronic" / all patients |
+| Visit completion rate   | Visits with status "Completed" / all visits |
+| Treatment success rate  | Treatments with outcome "Successful" / all treatments |
+| Total billed            | Sum of amount billed |
+| Outstanding balance     | Sum of the outstanding field in Billing |
+| Claim approval rate     | Claims with status "Approved" / all claims |
+| Claim denial rate       | Claims with status "Denied" / all claims |
 | Average processing days | Mean processing days across claims |
 
 ---
@@ -163,12 +163,12 @@ These come from this dataset and should be validated with real operational data.
 **Excel:** a 4-page dashboard with slicers.
 
 | Patients | Clinical Operations |
-|---|---|
-| ![](images/excel-1-patients.png) | ![](images/excel-2-clinical-operations.png) |
+| ![](excel-1-patients.png) 
+| ![](excel-2-clinical-operations.png) |
 
 | Doctor and Lab Tests | Financial and Billing |
-|---|---|
-| ![](images/excel-3-doctor-lab.png) | ![](images/excel-4-financial-billing.png) |
+| ![](Doctor .png) 
+| ![](Financial & billing analysis excel.png) |
 
 **Power BI:** an interactive version of the same analysis (`powerbi/`).
 
