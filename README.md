@@ -87,7 +87,7 @@ Done in MySQL (`healthcare_sql.sql`):
 - **Cleaned lab results.** Blank numeric results were handled, the column was converted to `DECIMAL(10,2)`, and placeholder zeros were set to `NULL` so they don't distort averages.
 - **Converted text dates** to real dates with `STR_TO_DATE` for registration and visit dates, enabling monthly trends.
 - **Validated every KPI** across SQL, Excel, Tableau and Power BI. Totals match: 10,000 patients, $25.41M billed, $7.06M outstanding.
-
+  
 ---
 
 ## 5. KPI Framework
@@ -163,14 +163,14 @@ These come from this dataset and should be validated with real operational data.
 **Excel:** a 4-page dashboard with slicers.
 
 | Patients | Clinical Operations |
-| ![](excel-1-patients.png) 
-| ![](excel-2-clinical-operations.png) |
+| ![Patients](Hospital%20Operation%20overview%20excel.png)
+| ![Clinical Operations](Clinical%20Operation%20Analysis%20excel.png) |
 
 | Doctor and Lab Tests | Financial and Billing |
-| ![](Doctor .png) 
-| ![](Financial & billing analysis excel.png) |
+| ![Doctor and Lab Tests](Doctor%20%26%20lab%20test%20analysis%20excel.png) | 
+| ![Financial and Billing](Financial%20%26%20billing%20analysis%20excel.png) |
 
-**Power BI:** an interactive version of the same analysis (`powerbi/`).
+**Power BI:** an interactive version of the same analysis (`Health care project Excelr.pbix`).
 
 ---
 
@@ -184,19 +184,19 @@ These come from this dataset and should be validated with real operational data.
 ---
 
 ## 10. Repository Structure and How to Reproduce
-
 ```
-├── sql/        Cleaning steps and KPI queries
-├── excel/      Workbook with the 4-page dashboard
-├── tableau/    Packaged workbook (.twbx)
-├── powerbi/    Power BI report (.pbix)
-└── images/     Dashboard screenshots
+├── README.md
+├── healthcare_sql.sql               Cleaning steps and KPI queries
+├── HealthCare dashboard.xlsx        Excel workbook with the 4-page dashboard
+├── Health care dashboard.twbx       Tableau packaged workbook
+├── Health care project Excelr.pbix  Power BI report
+└── *.png                            Dashboard screenshots
 ```
 
 **To reproduce the SQL analysis**
 1. Create a MySQL database called `healthcare`.
 2. Import the 10 tables as CSV (table names: `patient`, `doctor`, `department`, `visit`, `treatment`, `lab_test`, `billing`, `insurance_provider`, `insurance_policy`, `insurance_claims`).
-3. Run `sql/healthcare_sql.sql` from the top. The cleaning steps come first, then the KPI queries.
+3. Run `healthcare_sql.sql` from the top. The cleaning steps come first, then the KPI queries.
 
 ---
 
